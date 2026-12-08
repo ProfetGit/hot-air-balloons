@@ -91,7 +91,11 @@ public final class BalloonSounds {
             }
             place();
             float step = MAX / 4.0F;
+            //? if <26.4 {
             volume = Mth.clamp(volume + (balloon.burnerLit() ? step : -step), 0.0F, MAX);
+            //?} else {
+            /*volume = Math.clamp(volume + (balloon.burnerLit() ? step : -step), 0.0F, MAX);
+            *///?}
             if (volume <= 0.0F && !balloon.burnerLit()) stop();
         }
     }
@@ -131,7 +135,11 @@ public final class BalloonSounds {
             }
             place();
             double w = balloon.onGround() ? 0 : balloon.wind().horizontalDistance();
+            //? if <26.4 {
             float want = MAX * (float) Mth.clamp((w - FROM) / (FULL - FROM), 0.0, 1.0);
+            //?} else {
+            /*float want = MAX * (float) Math.clamp((w - FROM) / (FULL - FROM), 0.0, 1.0);
+            *///?}
             volume += (want - volume) * 0.05F;
             pitch = 0.5F + 0.3F * volume / MAX;
             if (volume < 0.005F && want == 0) stop();

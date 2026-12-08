@@ -111,7 +111,11 @@ public class BalloonModel extends EntityModel<BalloonRenderState> {
         a.xRot = state.swayX;
         a.zRot = state.swayZ;
         float p = state.inflate;
+        //? if <26.4 {
         float bump = 0.08F * Mth.sin(Mth.PI * Mth.clamp((p - 0.7F) / 0.3F, 0, 1));
+        //?} else {
+        /*float bump = 0.08F * Mth.sin(Mth.PI * Math.clamp((p - 0.7F) / 0.3F, 0, 1));
+        *///?}
         a.yScale = Mth.lerp(smooth(p), 0.12F, 1.0F) + bump;
         a.xScale = a.zScale = Mth.lerp(smooth(Math.min(1, p * 1.25F)), 0.5F, 1.0F) - 0.4F * bump;
         if (ropes.length > 0) aimRopes();
@@ -129,7 +133,11 @@ public class BalloonModel extends EntityModel<BalloonRenderState> {
             float dx = a.x + end.x - r.x, dy = a.y + end.y - r.y, dz = a.z + end.z - r.z;
             float len = Mth.sqrt(dx * dx + dy * dy + dz * dz);
             if (len < 1e-4F) continue;
+            //? if <26.4 {
             r.xRot = (float) Math.asin(Mth.clamp(-dz / len, -1, 1));
+            //?} else {
+            /*r.xRot = (float) Math.asin(Math.clamp(-dz / len, -1, 1));
+            *///?}
             r.zRot = (float) Mth.atan2(dx, -dy);
             r.yScale = len / ROPE;
         }

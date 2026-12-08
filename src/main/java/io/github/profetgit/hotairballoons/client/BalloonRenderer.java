@@ -134,8 +134,16 @@ public class BalloonRenderer extends EntityRenderer<HotAirBalloon, BalloonRender
         /*state.chest = entity.hasChest() ? CHEST : Blocks.AIR.defaultBlockState();
         *///?}
         EnvelopeLook look = entity.look();
+        //? if <26.4 {
         state.primary = look.base().getTextureDiffuseColor();
+        //?} else {
+        /*state.primary = net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(look.base());
+        *///?}
+        //? if <26.4 {
         state.secondary = look.stripes().getTextureDiffuseColor();
+        //?} else {
+        /*state.secondary = net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(look.stripes());
+        *///?}
         state.emblemCount = 0;
         if (look.emblemBase().isPresent() && !look.emblem().layers().isEmpty()) {
             var layers = look.emblem().layers();
@@ -143,7 +151,11 @@ public class BalloonRenderer extends EntityRenderer<HotAirBalloon, BalloonRender
             if (fit != null) {
                 for (BannerPatternLayers.Layer layer : layers) {
                     Identifier tex = EmblemTextures.pattern(layer.pattern().value().assetId(), fit);
+                    //? if <26.4 {
                     if (tex != null) add(state, tex, layer.color().getTextureDiffuseColor());
+                    //?} else {
+                    /*if (tex != null) add(state, tex, net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(layer.color()));
+                    *///?}
                 }
             }
         }

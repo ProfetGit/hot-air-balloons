@@ -20,6 +20,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 //?}
+//? if <26.4
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
@@ -32,7 +33,11 @@ public final class FabricClientEntry implements ClientModInitializer {
         ModelLayerRegistry.registerModelLayer(BalloonModel.LAYER, BalloonModel::createLayer);
         ModelLayerRegistry.registerModelLayer(BalloonModel.FLAME_LAYER, BalloonModel::createFlameLayer);
         ModelLayerRegistry.registerModelLayer(BalloonModel.ENVELOPE_LAYER, BalloonModel::createEnvelopeLayer);
+        //? if <26.4 {
         EntityRenderers.register(ModContent.BALLOON, BalloonRenderer::new);
+        //?} else {
+        /*net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(ModContent.BALLOON), (net.minecraft.client.renderer.entity.EntityRendererProvider<io.github.profetgit.hotairballoons.entity.HotAirBalloon>) BalloonRenderer::new);
+        *///?}
         ParticleProviderRegistry.getInstance().register(ModContent.WIND_LINE, WindLineParticle.Provider::new);
         //? if >=1.20.5 {
         Net.send = ClientPlayNetworking::send;
@@ -51,7 +56,11 @@ public final class FabricClientEntry implements ClientModInitializer {
         *///?}
         ClientTickEvents.END_CLIENT_TICK.register(HotAirBalloonsClient::sendKeys);
         //? if >=1.21.6 {
+        //? if <26.4 {
         HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, HotAirBalloons.id("gauges"), BalloonHud::draw);
+        //?} else {
+        /*HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, HotAirBalloons.id("gauges"), g -> BalloonHud.draw(g, null));
+        *///?}
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(
             HotAirBalloons.id("emblems"), (ResourceManagerReloadListener) rm -> EmblemTextures.clear());
         //?} else {
