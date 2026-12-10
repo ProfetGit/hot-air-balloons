@@ -185,7 +185,11 @@ public final class WindLineParticle extends SingleQuadParticle {
         if (mirrored) x.negate();
         Vector3f z = new Vector3f(x).cross(y);
         Quaternionf rotation = new Quaternionf().setFromNormalized(new Matrix3f(x, y, z));
+        //? if <26.4 {
         alpha = ALPHA * fade * Mth.clamp((seen - 0.05F) / 0.45F, 0.0F, 1.0F);
+        //?} else {
+        /*alpha = ALPHA * fade * Math.clamp((seen - 0.05F) / 0.45F, 0.0F, 1.0F);
+        *///?}
         //? if >=1.21.9 {
         extractRotatedQuad(state, rotation, (float) (px - cam.x), (float) (py - cam.y), (float) (pz - cam.z), partialTick);
         //?} else {

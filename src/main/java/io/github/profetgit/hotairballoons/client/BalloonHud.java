@@ -8,7 +8,7 @@ import java.util.Locale;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-//? if >=1.21.6 {
+//? if >=1.21.6 <26.4 {
 import net.minecraft.client.renderer.RenderPipelines;
 //?}
 import net.minecraft.resources.Identifier;
@@ -48,7 +48,11 @@ public final class BalloonHud {
         int fuel = b.fuel();
         int wx = x + W + GAP + 1;
         if (fuel != HotAirBalloon.UNLIMITED) {
+            //? if <26.4 {
             float f = Mth.clamp(fuel / 1600.0F, 0, 1);
+            //?} else {
+            /*float f = Math.clamp(fuel / 1600.0F, 0, 1);
+            *///?}
             boolean empty = fuel <= 0;
             boolean blink = empty && (mc.player.tickCount / 8) % 2 == 0;
             bar(g, x + W + GAP, y, f, 0xFF8A5A2B);
@@ -108,7 +112,11 @@ public final class BalloonHud {
         }
         double help = Wind.help(w.x, w.z, yaw);
         int color = help >= 0 ? ARGB.srgbLerp((float) help, ACROSS, WITH) : ARGB.srgbLerp((float) -help, ACROSS, AGAINST);
+        //? if <26.4 {
         color = ARGB.color(0.55F + 0.45F * (float) Mth.clamp(speed / Wind.MAX_SPEED, 0, 1), color);
+        //?} else {
+        /*color = ARGB.color(0.55F + 0.45F * (float) Math.clamp(speed / Wind.MAX_SPEED, 0, 1), color);
+        *///?}
         int dir = Math.floorMod((int) Math.round(Wind.relativeAngle(w.x, w.z, yaw) / (Math.PI / 4)), 8);
         var pose = g.pose();
         //? if >=1.21.6 {
@@ -116,7 +124,11 @@ public final class BalloonHud {
         pose.translate(x + CELL / 2.0F, y + CELL / 2.0F);
         pose.rotate((dir / 2) * Mth.HALF_PI);
         pose.translate(-CELL / 2.0F, -CELL / 2.0F);
+        //? if <26.4 {
         g.blitSprite(RenderPipelines.GUI_TEXTURED, dir % 2 == 0 ? ARROW : DIAGONAL, 0, 0, CELL, CELL, color);
+        //?} else {
+        /*g.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, dir % 2 == 0 ? ARROW : DIAGONAL, 0, 0, CELL, CELL, color);
+        *///?}
         pose.popMatrix();
         //?} else if >=1.20.5 {
         /*pose.pushPose();
@@ -147,7 +159,11 @@ public final class BalloonHud {
     private static void bar(GuiGraphicsExtractor g, int x, int y, float value, int color) {
         g.fill(x - 1, y - 1, x + W + 1, y + H + 1, 0xC0101010);
         g.fill(x, y, x + W, y + H, 0x80303030);
+        //? if <26.4 {
         int h = Math.round(Mth.clamp(value, 0, 1) * H);
+        //?} else {
+        /*int h = Math.round(Math.clamp(value, 0, 1) * H);
+        *///?}
         if (h > 0) g.fill(x, y + H - h, x + W, y + H, color);
     }
 }

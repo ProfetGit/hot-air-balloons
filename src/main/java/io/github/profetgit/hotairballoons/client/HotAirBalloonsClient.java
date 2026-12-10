@@ -78,7 +78,11 @@ public final class HotAirBalloonsClient {
         double speed = wind.horizontalDistance();
         if (speed >= MIN_WIND) {
             // Up to 2: a gust blows harder than the plain top wind, and the wisps grow and multiply with it.
+            //? if <26.4 {
             float s = (float) Mth.clamp(speed / Wind.MAX_SPEED, 0.0, 2.0);
+            //?} else {
+            /*float s = (float) Math.clamp(speed / Wind.MAX_SPEED, 0.0, 2.0);
+            *///?}
             for (int n = count(Mth.lerp(s, 0.08F, 0.3F) * share, rnd); n > 0; n--) {
                 boolean basket = rnd.nextDouble() < (piloted ? 0.75 : 0.15);
                 Vec3 at = basket ? basketStart(wind, speed, rnd) : envelopeStart(wind, speed, rnd);
@@ -104,7 +108,11 @@ public final class HotAirBalloonsClient {
     }
 
     private static float windFraction(double speed) {
+        //? if <26.4 {
         return (float) Mth.clamp(speed / Wind.MAX_SPEED, 0.0, 1.0);
+        //?} else {
+        /*return (float) Math.clamp(speed / Wind.MAX_SPEED, 0.0, 1.0);
+        *///?}
     }
 
     private static int count(double rate, RandomSource rnd) {

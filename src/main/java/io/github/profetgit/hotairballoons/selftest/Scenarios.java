@@ -452,7 +452,11 @@ final class Scenarios {
                 var r = (io.github.profetgit.hotairballoons.client.BalloonRenderer) mc.getEntityRenderDispatcher().getRenderer(b);
                 var st = r.createRenderState();
                 r.extractRenderState(b, st, 0);
+                //? if <26.4 {
                 return st.emblemCount == 1 && st.primary == net.minecraft.world.item.DyeColor.BLACK.getTextureDiffuseColor() ? null
+                //?} else {
+                /*return st.emblemCount == 1 && st.primary == net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(net.minecraft.world.item.DyeColor.BLACK) ? null
+                *///?}
                     : "emblem layers " + st.emblemCount + ", primary " + Integer.toHexString(st.primary);
             })
             .server(server -> look(server.getPlayerList().getPlayers().getFirst(), at[0], at[1] + 1, at[2] + 14, at[0], at[1] + 7.4, at[2]))

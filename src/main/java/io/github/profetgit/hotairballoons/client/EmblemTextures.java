@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
+//? if <26.4
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -153,7 +154,11 @@ public final class EmblemTextures {
             if (f >= 0) out.setPixel(i % width, i / width, ARGB.scaleRGB(sample.at(f >> 8, f & 0xFF), shade[i] / 255.0F));
         }
         Identifier id = HotAirBalloons.id("dynamic/emblem/" + name);
+        //? if <26.4 {
         Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(id::toString, out));
+        //?} else {
+        /*try (out) { Minecraft.getInstance().getTextureManager().registerProvider(id, new net.minecraft.client.renderer.texture.ExternalTextureProvider(net.minecraft.client.renderer.texture.TextureResources.from2dImage(id::toString, out))); }
+        *///?}
         return id;
     }
 

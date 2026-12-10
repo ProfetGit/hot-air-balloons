@@ -529,7 +529,11 @@ public class HotAirBalloon extends VehicleEntity implements Leashable, HasCustom
             useFuel(sl, piloted || crew);
             favourShare = Mth.approach((float) favourShare, piloted ? (float) Wind.FAVOUR : 0.0F, 0.01F);
             if (favourShare == 0) favourYaw = getYRot();
+            //? if <26.4 {
             favourYaw += Mth.clamp(Mth.wrapDegrees(getYRot() - favourYaw), -1.5F, 1.5F);
+            //?} else {
+            /*favourYaw += Math.clamp(Mth.wrapDegrees(getYRot() - favourYaw), -1.5F, 1.5F);
+            *///?}
             double[] w = windFor(sl, getY());
             entityData.set(DATA_WIND_X, (float) w[0]);
             entityData.set(DATA_WIND_Z, (float) w[1]);
@@ -577,8 +581,16 @@ public class HotAirBalloon extends VehicleEntity implements Leashable, HasCustom
         double fwd = -Mth.sin(yaw) * accX + Mth.cos(yaw) * accZ;
         double left = Mth.cos(yaw) * accX + Mth.sin(yaw) * accZ;
         float idle = onGround() ? 0 : 0.012F * Mth.sin(tickCount * 0.05F);
+        //? if <26.4 {
         float tx = (float) Mth.clamp(fwd * 25, -0.15, 0.15) + idle;
+        //?} else {
+        /*float tx = (float) Math.clamp(fwd * 25, -0.15, 0.15) + idle;
+        *///?}
+        //? if <26.4 {
         float tz = (float) Mth.clamp(left * 25, -0.15, 0.15) + idle * Mth.cos(tickCount * 0.031F);
+        //?} else {
+        /*float tz = (float) Math.clamp(left * 25, -0.15, 0.15) + idle * Mth.cos(tickCount * 0.031F);
+        *///?}
         swayXo = swayX;
         swayZo = swayZ;
         swayVX += 0.0386F * (tx - swayX) - 0.098F * swayVX;
@@ -586,7 +598,11 @@ public class HotAirBalloon extends VehicleEntity implements Leashable, HasCustom
         swayX += swayVX;
         swayZ += swayVZ;
         flameO = flame;
+        //? if <26.4 {
         float want = burnerLit() ? 0.55F + 0.45F * Mth.clamp((heat() - BalloonPhysics.NEUTRAL) * 2, 0, 1) : 0;
+        //?} else {
+        /*float want = burnerLit() ? 0.55F + 0.45F * Math.clamp((heat() - BalloonPhysics.NEUTRAL) * 2, 0, 1) : 0;
+        *///?}
         flame += (want - flame) * (want > flame ? 0.5F : 0.35F);
         if (flame < 0.01F && want == 0) flame = 0;
     }
@@ -1023,7 +1039,11 @@ public class HotAirBalloon extends VehicleEntity implements Leashable, HasCustom
         //? if >=26.3 {
         var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(sl)
             .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, position())
+            //? if <26.4 {
             .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.COMMAND);
+            //?} else {
+            /*.create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.COMMAND_COMPUTE_DEFAULT);
+            *///?}
         var ctx = new net.minecraft.world.level.storage.loot.LootContext.Builder(params).create(java.util.Optional.empty());
         return net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt.getFromItem(stack,
             net.minecraft.core.component.DataComponents.COOKING_FUEL, net.minecraft.world.item.component.CookingFuel::burnTime, ctx, 0);
@@ -1036,7 +1056,11 @@ public class HotAirBalloon extends VehicleEntity implements Leashable, HasCustom
 
     /** A balloon never falls freely (it sinks at most {@link BalloonPhysics#MAX_SINK}), so landing hurts nobody aboard. */
     @Override
+    //? if <26.4 {
     protected void checkFallDamage(double ya, boolean onGround, net.minecraft.world.level.block.state.BlockState state, net.minecraft.core.BlockPos pos) {
+    //?} else {
+    /*protected void checkFallDamage(boolean onGround, net.minecraft.world.level.block.state.BlockState state, net.minecraft.core.BlockPos pos) {
+    *///?}
         resetFallDistance();
     }
 
@@ -1077,7 +1101,11 @@ public class HotAirBalloon extends VehicleEntity implements Leashable, HasCustom
         }
         if (hasChest()) {
             if (level.getGameRules().get(GameRules.ENTITY_DROPS)) spawnAtLocation(level, new ItemStack(Items.CHEST));
+            //? if <26.4 {
             chestVehicleDestroyed(source, level, this);
+            //?} else {
+            /*chestVehicleDestroyed(source, level);
+            *///?}
         }
     }
 
